@@ -1,32 +1,25 @@
 [project]
-name = "thinktrace-backend"
+name = "backend"
 version = "0.1.0"
-description = "FastAPI backend of my app ThinkTrace"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
+    "asyncpg>=0.32.0",
     "fastapi==0.141.1",
-    "uvicorn[standard]==0.52.3",
-    "sqlalchemy==2.0.52",
-    "asyncpg==0.31.0",
-    "psycopg[binary]==3.3.4",
-    "alembic==1.19.1",
+    "httpx==0.28.1",
+    "pwdlib[argon2]==0.3.1",
+    "pydantic==2.13.4",
     "pydantic-settings==2.15.0",
     "pyjwt==2.13.0",
-    "pwdlib==0.3.1",
-    "argon2-cffi==25.1.0",
-    "python-multipart==0.0.32",
-    "python-jose[cryptography]==3.5.0"
-]
-
-[project.optional-dependencies]
-dev = [
     "pytest==9.1.1",
     "pytest-asyncio==1.4.0",
-    "httpx==0.28.1",
+    "python-dotenv==1.2.3",
+    "python-jose==3.5.0",
+    "sqlalchemy==2.0.52",
     "testcontainers==4.15.0",
+    "uvicorn>=0.56.0",
 ]
 
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
-asyncio_mode = "auto"
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
