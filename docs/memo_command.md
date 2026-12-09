@@ -4,8 +4,7 @@ pip install -r requirements.txt
 
 ### バックエンドの起動
 cd backend
-.venv/Scripts/Activate.ps1
-uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload
 
 ### フロントエンドの起動
 cd frontend

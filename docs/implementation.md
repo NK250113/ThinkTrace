@@ -66,8 +66,7 @@ backend/
 
 ##### feature
 - この中で機能ごとにAPIを定義する
-- authでは認証を、usersでは他のユーザ関連の処理を定義
-- 他はWebのルーティングに合わせて命名、分割
+- 似た機能を持つものごとに区分
 - usersの中身は以下の通り
   - routes.py：APIの受信と送信をする窓口
   - service.py：routes.pyから呼ばれる、API処理においてビジネスロジックを担当

@@ -11,7 +11,7 @@
   - Pydantic
   - alembic
 - テストフレームワーク：pytest
-- パッケージ管理：pip
+- パッケージ管理：uv
 
 ### フロントエンド
 - 言語：TypeScript
