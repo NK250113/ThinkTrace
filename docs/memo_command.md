@@ -40,6 +40,17 @@ git tag  -a v1.0.0 -m "Release v1.0.0"
 git push origin main
 git push origin v1.0.0
 
+### ブランチの扱い
+- ことあるごとに作って数日で消す
+- mainへのマージはPull Requestを通して
+#### featureの種類
+- main: メインの部分
+- feature: 各機能の作成
+- fix: バグに気づいたときの修正
+- experiment: 試してみて良かったらマージ
+- dev: 本番環境になったらmainの代わりに
+- test: テストに関してはこれで
+
 # alembicの更新方法
 alembic revision --autogenerate -m "create users table"
 alembic upgrade head
