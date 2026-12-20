@@ -1,0 +1,23 @@
+import Document from '@tiptap/extension-document';
+import Paragraph from '@tiptap/extension-paragraph';
+import Text from '@tiptap/extension-text';
+import BulletList from '@tiptap/extension-bullet-list';
+import Bold from '@tiptap/extension-bold';
+import Italic from '@tiptap/extension-italic';
+import Strike from '@tiptap/extension-strike';
+import HardBreak from '@tiptap/extension-hard-break';
+
+import { CustomListItem } from './extendedItems'
+
+
+export const editorExtensions = [
+  Document,
+  BulletList,
+  CustomListItem,
+  Paragraph,
+  Text,
+  HardBreak,
+  Bold,
+  Italic,
+  Strike,
+]
