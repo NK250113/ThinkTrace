@@ -3,20 +3,19 @@ import { editorExtensions } from './extentions/editorExtensions'
 
 import './style.css'
 
+export const editor = useEditor({
+  extensions: editorExtensions,
+  content: `
+    <ul>
+      <li><p>項目1</p></li>
+      <li><p>項目2</p></li>
+    </ul>
+  `,
+})
 type EditorProps = {
   className?: string;
 }
 export default function Editor({className=""}: EditorProps) {
-  const editor = useEditor({
-    extensions: editorExtensions,
-    content: `
-      <ul>
-        <li><p>項目1</p></li>
-        <li><p>項目2</p></li>
-      </ul>
-    `,
-  })
-
   if (!editor) return null
 
   return (
