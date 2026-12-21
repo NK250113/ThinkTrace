@@ -8,6 +8,7 @@ import Strike from '@tiptap/extension-strike';
 import HardBreak from '@tiptap/extension-hard-break';
 
 import { CustomListItem } from './extendedItems'
+import { formatShortcuts, markerShortcuts } from './keybordShortcuts'
 
 
 export const editorExtensions = [
@@ -20,4 +21,6 @@ export const editorExtensions = [
   Bold,
   Italic,
   Strike,
+  formatShortcuts,
+  markerShortcuts,
 ]

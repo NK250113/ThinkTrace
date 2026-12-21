@@ -1,8 +1,19 @@
 import { ListItem } from '@tiptap/extension-list'
 import { NodeViewWrapper, NodeViewContent, type NodeViewProps, ReactNodeViewRenderer } from '@tiptap/react'
-import { simpleSplit, enterBehaviors } from '../actions/basicInput'
-import { getIcon } from '../markerCatalog'
+import type { CommandProps } from '@tiptap/core'
 
+import { simpleSplit, enterBehaviors } from '../actions/basicInput'
+import { getIcon, MarkerId } from '../markerCatalog'
+
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    listItemExtension: {
+      updateSelectedListItems: (
+        attrs: Record<string, any>
+      ) => ReturnType;
+    };
+  }
+}
 function CustomListItemComponent({
   node,
   updateAttributes,
@@ -85,6 +96,31 @@ export const CustomListItem = ListItem.extend({
         if (!isInsideListItem()) return false;
         return this.editor.commands.liftListItem(this.name);
       },
+    }
+  },
+
+  addCommands() {
+    return {
+      updateSelectedListItems: (attrs: Record<string, any>) =>
+        ({ tr, dispatch, state }: CommandProps): boolean => {
+          const { from, to } = state.selection
+
+          tr.doc.nodesBetween(from, to, (node, pos) => {
+            if (node.type.name !== this.name) {
+              return
+            }
+
+            tr.setNodeMarkup(pos, undefined, {
+              ...attrs
+            })
+          })
+
+          if (dispatch && tr.docChanged) {
+            dispatch(tr)
+          }
+
+          return true
+        },
     }
   },
 })
