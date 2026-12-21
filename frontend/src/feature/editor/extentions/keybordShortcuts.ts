@@ -1,5 +1,6 @@
 import { Extension } from '@tiptap/core'
 import { MARKER_DEFS } from "@/src/shared/utils/markerCatalog";
+import { formatToggle, markerChange } from '../actions/shortcut'
 
 export const formatShortcuts = Extension.create({
   name: 'formatShortcuts',
@@ -7,13 +8,13 @@ export const formatShortcuts = Extension.create({
   addKeyboardShortcuts() {
     return {
       'Mod-b': () => {
-        return this.editor.chain().focus().toggleBold().run()
+        return formatToggle(this.editor, 'bold')
       },
       'Mod-i': () => {
-        return this.editor.chain().focus().toggleItalic().run()
+        return formatToggle(this.editor, 'italic')
       },
       'Mod-s': () => {
-        return this.editor.chain().focus().toggleStrike().run()
+        return formatToggle(this.editor, 'strike')
       },
     }
   },
@@ -26,9 +27,7 @@ export const markerShortcuts = Extension.create({
     return Object.fromEntries(
       MARKER_DEFS.map((marker) => [
         `Alt-${marker.prefix}`,
-        () => {
-          return this.editor.chain().focus().updateSelectedListItems({marker: marker.id}).run()
-        },
+        () => markerChange(this.editor, marker.id)
       ])
     )
   },
