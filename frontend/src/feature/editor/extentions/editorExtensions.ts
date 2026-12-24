@@ -6,10 +6,12 @@ import Bold from '@tiptap/extension-bold';
 import Italic from '@tiptap/extension-italic';
 import Strike from '@tiptap/extension-strike';
 import HardBreak from '@tiptap/extension-hard-break';
+import Collaboration from '@tiptap/extension-collaboration'
 
-import { CustomListItem } from './extendedItems'
-import { formatShortcuts, markerShortcuts } from './keybordShortcuts'
+import { CustomListItem } from './extendedItems';
+import { formatShortcuts, markerShortcuts } from './keybordShortcuts';
 
+import { ydoc } from '@/lib/yjs/createYDoc';
 
 export const editorExtensions = [
   Document,
@@ -23,4 +25,7 @@ export const editorExtensions = [
   Strike,
   formatShortcuts,
   markerShortcuts,
+  Collaboration.configure({
+    document: ydoc,
+  }),
 ]
