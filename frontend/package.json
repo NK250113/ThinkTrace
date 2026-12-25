@@ -10,8 +10,11 @@
     "generate-api": "openapi-typescript http://localhost:8000/openapi.json -o src/api/generated.ts"
   },
   "dependencies": {
+    "@hocuspocus/provider": "^4.11.0",
+    "@hocuspocus/server": "^4.11.0",
     "@tabler/icons-react": "^3.48.0",
     "@tiptap/extension-collaboration": "^3.31.3",
+    "@tiptap/extension-collaboration-caret": "^3.31.3",
     "@tiptap/pm": "^3.31.3",
     "@tiptap/react": "^3.31.3",
     "@tiptap/starter-kit": "^3.31.3",

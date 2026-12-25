@@ -5,11 +5,7 @@ type CreateProviderOptions = {
   document: Y.Doc;
   name: string;
 };
-
-export function createProvider({
-  document,
-  name,
-}: CreateProviderOptions) {
+export default function createProvider({document, name}: CreateProviderOptions) {
   return new HocuspocusProvider({
     url: process.env.NEXT_PUBLIC_HOCUSPOCUS_URL!,
     name,

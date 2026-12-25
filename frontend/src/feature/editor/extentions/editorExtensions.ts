@@ -34,5 +34,12 @@ export default function createCollaborationExtensions(
     Collaboration.configure({
       document: ydoc,
     }),
+    CollaborationCaret.configure({
+      provider,
+      user: {
+        name: '山田太郎',
+        color: '#ff0000',
+      }, // いずれ実際のユーザー情報を取得するように変更する
+    }),
   ]
 }

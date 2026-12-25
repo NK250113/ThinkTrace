@@ -2,3 +2,37 @@
 ul {
   margin-bottom: 0.2rem;
 }
+
+/* カーソル */
+.collaboration-carets__caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  word-break: normal;
+  pointer-events: none;
+}
+
+/* ユーザー名 */
+.collaboration-carets__label {
+  position: absolute;
+  top: -1rem;
+  left: -1px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 3px 3px 3px 0;
+  white-space: nowrap;
+  background: currentColor;
+}
+
+/* 選択範囲 */
+.collaboration-carets__selection {
+  background-color: currentColor;
+  opacity: 0.25;
+  pointer-events: none;
+}

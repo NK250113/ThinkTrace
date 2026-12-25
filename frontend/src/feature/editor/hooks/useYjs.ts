@@ -1,19 +1,14 @@
-import { useEffect, useState } from 'react'
-import * as Y from 'yjs'
-import { HocuspocusProvider } from '@hocuspocus/provider'
+import { useEffect, useState } from 'react';
+import * as Y from 'yjs';
+import { HocuspocusProvider } from '@hocuspocus/provider';
+
+import createYDoc from '@/lib/yjs/ydoc';
+import createProvider from '@/lib/hocuspocus/provider';
 
 export default function useCollaboration(documentId: string) {
-  const [ydoc] = useState(() => new Y.Doc())
+  const [ydoc] = useState(createYDoc());
 
-  const [provider] = useState(
-    () =>
-      new HocuspocusProvider({
-        url: 'ws://localhost:1234',
-        name: documentId,
-        document: ydoc,
-      }),
-  )
-
+  const [provider] = useState(createProvider({ document: ydoc, name: documentId }));
   useEffect(() => {
     return () => {
       provider.destroy()
