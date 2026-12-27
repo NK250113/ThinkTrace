@@ -28,11 +28,6 @@ if not DATABASE_URL or DATABASE_URL.startswith("driver://"):
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL is not set")
 
-DATABASE_URL = DATABASE_URL.replace(
-    "postgresql+asyncpg://",
-    "postgresql+psycopg://",
-)
-
 config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
 
