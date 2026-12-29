@@ -1,5 +1,4 @@
 from fastapi import status
-from fastapi.exceptions import RequestValidationError
 from app.core.schemas.error import ApplicationError
 
 class RequiredFieldsAreMissingError(ApplicationError):

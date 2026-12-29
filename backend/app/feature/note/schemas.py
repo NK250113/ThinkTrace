@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 import datetime
 
 from app.core import models
@@ -18,6 +18,8 @@ class TagInfo(BaseModel):
     count: int
 
 class NoteAllInfo(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     created_at: datetime.datetime
@@ -25,27 +27,14 @@ class NoteAllInfo(BaseModel):
     tags: dict[int, str]
     priv_tags: dict[int, str]
     content: dict
-    def create(self, note: models.Notes | None = None):
-        if note is not None:
-            self.id = note.id
-            self.name = note.name
-            self.created_at = note.created_at
-            self.updated_at = note.updated_at
-            return self
 
 class NoteInfo(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
-    def create(self, note: models.Notes | None = None):
-        if note is not None:
-            self.id = note.id
-            self.name = note.name
-            self.created_at = note.created_at
-            self.updated_at = note.updated_at
-
-            return self
 
 class failureCommitLines(BaseModel):
     failed_lines: list[dict]

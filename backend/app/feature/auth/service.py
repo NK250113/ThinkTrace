@@ -32,14 +32,6 @@ async def store_refresh_token(db: AsyncSession, user_id: UUID, family_id: UUID, 
 async def signup_user(db: AsyncSession, user: auth_schemas.UserCreate) -> auth_schemas.TokenResponse:
     if any(not i for i in [user.name, user.password, user.email]):
         raise exceptions.RequiredFieldsAreMissingError()
-    if not match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", user.email):
-        raise exceptions.InvalidEmailFormatError()
-    if len(user.password) < 8:
-        raise exceptions.PasswordTooShortError()
-    if len(user.password) > 64:
-        raise exceptions.PasswordTooLongError()
-    if len(user.name) > 64:
-        raise exceptions.UsernameTooLongError()
     user.password = security.get_password_hash(user.password)
     try:
         family_id = uuid4()
@@ -59,12 +51,6 @@ async def signup_user(db: AsyncSession, user: auth_schemas.UserCreate) -> auth_s
 async def login_user(db: AsyncSession, user: auth_schemas.UserLogin) -> auth_schemas.TokenResponse:
     if any(not i for i in [user.password, user.email]):
         raise exceptions.RequiredFieldsAreMissingError()
-    if not match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", user.email):
-        raise exceptions.InvalidEmailFormatError()
-    if len(user.password) < 8:
-        raise exceptions.PasswordTooShortError()
-    if len(user.password) > 64:
-        raise exceptions.PasswordTooLongError()
     try:
         family_id = uuid4()
         db_user = await repository.get_user_by_email(db, user.email)

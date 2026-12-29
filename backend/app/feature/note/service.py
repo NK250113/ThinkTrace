@@ -18,10 +18,10 @@ async def load_note_display(db: AsyncSession, user_id: int) -> list[schemas.TagI
 
 async def search_notes(db: AsyncSession, tags: list[int], user_id: int) -> list[schemas.NoteInfo]:
     notes = await repository.search_notes(db, tags, user_id)
-    return [schemas.NoteInfo.create(note) for note in notes]
+    return [schemas.NoteInfo.model_validate(note) for note in notes]
 
 async def load_note(db: AsyncSession, user_id: int, note_id: int) -> schemas.NoteAllInfo:
-    note = schemas.NoteAllInfo.create(await repository.get_note_by_id(db, note_id))
+    note = schemas.NoteAllInfo.model_validate(await repository.get_note_by_id(db, note_id))
     if not note:
         raise exceptions.NoteNotFoundError(note_id)
     note.tags = {tag_id: await repository.get_tag_name(db, tag_id) for tag_id in await repository.get_used_tags(db, user_id)}

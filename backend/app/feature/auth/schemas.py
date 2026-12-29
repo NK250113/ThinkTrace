@@ -1,40 +1,44 @@
-from pydantic import BaseModel
+from pydantic import BeforeValidator, BaseModel, ConfigDict
+from typing import Annotated
 from uuid import UUID
 
 from app.core import models
 from app.core.schemas import security as core_schemas
+from app.domain.user.schemas import UserName, Email
+from app.feature.auth import exceptions
+
+
+def validate_password(value: str) -> str:
+    if len(value) < 8:
+        raise exceptions.PasswordTooShortError()
+    elif len(value) > 64:
+        raise exceptions.PasswordTooLongError()
+    return value
+RawPassword = Annotated[
+    str,
+    BeforeValidator(validate_password),
+]
 
 
 class sendUserCreate(BaseModel):
-    email: str
+    email: Email
 
 class UserCreate(BaseModel):
-    name: str
-    email: str
-    password: str
-    def convert(self) -> models.Users:
-        return models.Users(
-            name=self.name,
-            email=self.email,
-            hashed_password=self.password
-        )
+    name: UserName
+    email: Email
+    password: RawPassword
+    # User(**user_create.model_dump())で変換
 
 class UserLogin(BaseModel):
-    email: str
-    password: str
+    email: Email
+    password: RawPassword
 
 class UserResponse(BaseModel):
-    id: UUID
-    name: str
-    email: str
+    model_config = ConfigDict(from_attributes=True)
+    # UserResponse.model_validate(user)で変換
 
-    @classmethod
-    def create(cls, user: models.Users) -> "UserResponse":
-        return cls(
-            id=user.id,
-            name=user.name,
-            email=user.email
-        )
+    name: UserName
+    email: Email
 
 class TokenResponse(BaseModel):
     access_token: str
