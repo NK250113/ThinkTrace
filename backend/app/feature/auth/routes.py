@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api/auth")
 async def get_user_info(user: Annotated[schemas.UserResponse, Depends(get_current_user)]) -> schemas.UserResponse:
     return user
 
-@router.post("/signup/send",
+@router.post("/signup/send", # このあたりの修正は後
     response_model=None,
     responses={
         200: {

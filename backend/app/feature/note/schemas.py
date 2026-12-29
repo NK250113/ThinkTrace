@@ -4,24 +4,11 @@ import datetime
 from app.core import models
 
 
-class Line(BaseModel):
-    content: str
-    logic_type: int
-    parent_id: int | None
-    sort_order: int
-    def create(self, user: models.Lines | None = None):
-        if user is not None:
-            self.content = user.content
-            self.logic_type = user.logic_type
-            self.parent_id = user.parent_id
-            self.sort_order = user.sort_order
-            return self
-
 # リクエスト
 
 class NoteContent(BaseModel):
     note_id: int
-    lines: list[Line]
+    content: dict
 
 # レスポンス
 
@@ -37,7 +24,7 @@ class NoteAllInfo(BaseModel):
     updated_at: datetime.datetime
     tags: dict[int, str]
     priv_tags: dict[int, str]
-    lines: list[Line]
+    content: dict
     def create(self, note: models.Notes | None = None):
         if note is not None:
             self.id = note.id
@@ -61,4 +48,4 @@ class NoteInfo(BaseModel):
             return self
 
 class failureCommitLines(BaseModel):
-    failed_lines: list[Line]
+    failed_lines: list[dict]

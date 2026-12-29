@@ -3,8 +3,7 @@ from re import match
 from collections import Counter
 
 from app.core import models
-from app.feature.think import repository, schemas, exceptions
-
+from app.feature.note import repository, schemas, exceptions
 
 
 async def load_note_display(db: AsyncSession, user_id: int) -> list[schemas.TagInfo]:
@@ -27,20 +26,14 @@ async def load_note(db: AsyncSession, user_id: int, note_id: int) -> schemas.Not
         raise exceptions.NoteNotFoundError(note_id)
     note.tags = {tag_id: await repository.get_tag_name(db, tag_id) for tag_id in await repository.get_used_tags(db, user_id)}
     note.priv_tags = {tag_id: await repository.get_tag_name(db, tag_id) for tag_id in await repository.get_used_priv_tags(db, user_id)}
-    note.lines = [schemas.Line.create(line) for line in await repository.get_lines(db, note_id)]
+    temp = await repository.get_note(db, note_id)
+    note.content = temp.content if temp else {}
     return note
 
+'''
 async def commit_note(db: AsyncSession, user_id: int, note: schemas.NoteContent, commit_name: str) -> schemas.failureCommitLines:
     get_note = await repository.get_note_by_id(db, note.note_id)
     if not get_note:
         raise exceptions.NoteNotFoundError(note.note_id)
     return await repository.commit_note(db, note.note_id, commit_name, note.lines)
-
-async def add_tag(db: AsyncSession, note_id: int, tag_name: str, user_id: int | None = None) -> None:
-    tag_id = await repository.get_tag_id(db, tag_name)
-    if not tag_id:
-        await repository.insert_tag(db, tag_name)
-    if user_id is None:
-        await repository.append_tag(db, note_id, tag_id)
-    else:
-        await repository.append_priv_tag(db, note_id, tag_id, user_id)
+'''
