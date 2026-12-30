@@ -13,5 +13,8 @@ Thumbs.db
 # ログ
 *.log
 
+# ビルド成果物
+node_modules/
+
 # 個人用メモ
 *_memo.md

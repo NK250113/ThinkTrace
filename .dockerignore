@@ -15,4 +15,6 @@ __pycache__
 
 *.code-workspace
 
+node_modules/
+
 *.md
